@@ -205,3 +205,74 @@ body:has(.efeito-materia) > :is(header, main, .tags-fundo) {
   justify-content: center;
   gap: 1rem;
 }
+
+.clarao-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.clarao-fundo__faixa {
+  position: relative;
+  flex: none;
+  animation: clarao-de-passagem linear both;
+}
+
+.clarao-fundo__faixa::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--cor-faixa);
+  mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+}
+
+.clarao-fundo__estrela {
+  position: absolute;
+  z-index: 1;
+  color: #151515;
+  font-size: clamp(2rem, 9vmin, 6rem);
+  line-height: 1;
+  animation: brilho-da-estrela 620ms ease-out both;
+}
+
+@keyframes brilho-da-estrela {
+  from {
+    transform: translate(-50%, -50%) scale(0.15);
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  65% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 1;
+  }
+
+  to {
+    transform: translate(-50%, -50%) scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes clarao-de-passagem {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clarao-fundo {
+    display: none;
+  }
+}
