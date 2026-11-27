@@ -314,16 +314,17 @@ body:has(.efeito-materia) > :is(header, main, .tags-fundo) {
 .intro-home .centro { --diametro: 104vh; --atraso: 1.94s; }
 
 .intro-home .azul, .intro-home .vermelha {
-  --diametro: max(105vh, 65vw);
-  animation: intro-lateral 900ms ease-out 2.65s both;
+  --diametro: max(165vh, 105vw);
+  animation: intro-entrada-lateral 900ms ease-out 2.65s both;
 }
-.intro-home .azul { background: #00c5ff; --lado: -50vw; }
-.intro-home .vermelha { background: #fa193a; --lado: 50vw; }
+.intro-home .azul { --entrada-y: -1; background: #00c5ff; clip-path: inset(0 50% 0 0); }
+.intro-home .vermelha { --entrada-y: 1; background: #fa193a; clip-path: inset(0 0 0 50%); }
 .intro-home { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 
 @media (orientation: portrait) {
   .intro-home i { width: calc(var(--diametro) * .64); height: var(--diametro); max-width: 98vw; }
   .intro-home .centro { max-width: 78vw; }
+  .intro-home .azul, .intro-home .vermelha { width: var(--diametro); max-width: none; }
 
 }
 
@@ -331,9 +332,9 @@ body:has(.efeito-materia) > :is(header, main, .tags-fundo) {
   from { transform: scale(0) rotate(-12deg); }
   to { transform: scale(1) rotate(0); }
 }
-@keyframes intro-lateral {
-  from { transform: translateX(0) scale(.1); }
-  to { transform: translateX(var(--lado)); }
+@keyframes intro-entrada-lateral {
+  from { transform: translateY(calc((50vh + 50%) * var(--entrada-y))); }
+  to { transform: translateY(0); }
 }
 @keyframes intro-cena {
   0%, 100% { opacity: 0; }
