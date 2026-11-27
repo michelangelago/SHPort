@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfólio escolar</title>
+  <link rel="stylesheet" href="fundo.css">
+  <script src="materias.js" defer></script>
+</head>
+<body>
+  <div class="tags-fundo" aria-hidden="true">
+    <span class="tag-fundo tag-fundo--javascript">&lt;javascript&gt;</span>
+    <span class="tag-fundo tag-fundo--javascript">&lt;/javascript&gt;</span>
+    <span class="tag-fundo tag-fundo--php">&lt;php&gt;</span>
+    <span class="tag-fundo tag-fundo--php">&lt;/php&gt;</span>
+  </div>
+  <header>
+    <nav aria-label="Menu principal">
+      <a href="index.html" aria-current="page">Home</a> ·
+      <a href="matematica.html" data-materia="matematica">Matemática</a> ·
+      <a href="linguagens.html" data-materia="linguagens">Linguagens</a> ·
+      <a href="humanas.html" data-materia="humanas">Humanas</a> ·
+      <a href="naturezas.html" data-materia="naturezas">Naturezas</a> ·
+      <a href="senai.html" data-materia="senai">SENAI</a>
+    </nav>
+    <hr>
+    <h1 style="color: blue;"><code>&lt;portfolio&gt; &lt;/portfolio&gt;</code></h1>
+  </header>
+
+  <main>
+    <nav aria-labelledby="sumario">
+      <h2 id="sumario">Sumário</h2>
+      <ol>
+        <li><a href="#sobre-mim">Sobre mim</a></li>
+        <li><a href="#materias">Matérias</a></li>
+      </ol>
+    </nav>
+
+    <hr>
+    <section aria-labelledby="sobre-mim">
+      <h2 id="sobre-mim">Sobre mim</h2>
+      <p>Meu nome é [seu nome], sou da turma [sua turma] e este portfólio reúne meus trabalhos escolares.</p>
+    </section>
+
+    <hr>
+    <section aria-labelledby="materias">
+      <h2 id="materias">Matérias</h2>
+      <ul>
+        <li><span aria-hidden="true">∑</span> <a href="matematica.html" data-materia="matematica">Matemática</a></li>
+        <li><span aria-hidden="true">Aa</span> <a href="linguagens.html" data-materia="linguagens">Linguagens</a></li>
+        <li><span aria-hidden="true">⌛</span> <a href="humanas.html" data-materia="humanas">Humanas</a></li>
+        <li><span aria-hidden="true">⚗</span> <a href="naturezas.html" data-materia="naturezas">Naturezas</a></li>
+        <li><span aria-hidden="true">⚙</span> <a href="senai.html" data-materia="senai">SENAI</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
