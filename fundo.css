@@ -460,3 +460,137 @@ body:has(.efeito-materia) > :is(header, main, .tags-fundo) {
   from { opacity: 0; transform: translateY(.2em); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+.trabalhos-unidade--midias {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 365px));
+  gap: 1.75rem;
+}
+
+.trabalho-midia {
+  display: block;
+  width: 100%;
+  height: clamp(14rem, 34vw, 18rem);
+  object-fit: contain;
+}
+
+.transmissao {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.transmissao__fala {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, 4vh);
+  box-sizing: border-box;
+  width: min(28rem, 80vw);
+  padding: .8rem 1rem;
+  border: 1px solid #0000ff40;
+  border-radius: 1rem;
+  background: #fffffff2;
+  color: #000;
+  box-shadow: 0 0 1rem #0000ff18;
+  text-align: left;
+}
+
+.transmissao__fala strong {
+  color: blue;
+}
+
+.transmissao__fala p {
+  margin: .35rem 0 0;
+}
+
+.transmissao__controles {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.aparicao-snufkin {
+  position: fixed;
+  z-index: 4;
+  bottom: .65rem;
+  left: .65rem;
+  width: clamp(7rem, 20vw, 13rem);
+  pointer-events: none;
+  animation: aparicao-snufkin 8s ease both;
+}
+
+.aparicao-snufkin img {
+  display: block;
+  width: 100%;
+}
+
+.aparicao-snufkin span {
+  position: absolute;
+  top: 30%;
+  left: 72%;
+  color: blue;
+  font: bold clamp(1rem, 2.6vw, 1.6rem)/1 sans-serif;
+  animation: nota-snufkin 1.25s ease-in-out infinite alternate;
+}
+
+.aparicao-snufkin span:last-child {
+  top: 15%;
+  left: 83%;
+  animation-delay: -.65s;
+}
+
+@keyframes aparicao-snufkin {
+  0%, 100% { opacity: 0; }
+  6%, 93% { opacity: 1; }
+}
+
+@keyframes nota-snufkin {
+  from { transform: translate(-.15em, .2em) rotate(-12deg); }
+  to { transform: translate(.3em, -.45em) rotate(12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aparicao-snufkin,
+  .aparicao-snufkin span {
+    animation: none;
+  }
+}
+
+nav:has(> .menu-eventos) {
+  position: relative;
+  padding-inline-end: 2rem;
+}
+
+.menu-eventos {
+  position: absolute;
+  inset: 0 0 auto auto;
+  z-index: 3;
+}
+
+.menu-eventos summary {
+  width: 1.75rem;
+  color: #555;
+  cursor: pointer;
+  list-style: none;
+  text-align: center;
+}
+
+.menu-eventos summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu-eventos__opcoes {
+  position: absolute;
+  right: 0;
+  display: grid;
+  gap: .3rem;
+  width: max-content;
+  padding: .4rem;
+  border: 1px solid #0000ff40;
+  background: white;
+}
